@@ -7,7 +7,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest   # <-- вот это главное изменение
+
     steps:
       - uses: actions/checkout@v4
 
@@ -17,13 +18,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v2
-        with:
-          api-level: 35
-          ndk: latest
-          cache: true
-
+      # Шаг установки SDK убираем совсем — он уже есть в системе
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
