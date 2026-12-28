@@ -1,4 +1,4 @@
-```kotlin
+kotlin
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -44,4 +44,3 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.8.0")
     implementation("androidx.core:core-ktx:1.12.0")
 }
-```
