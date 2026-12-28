@@ -19,6 +19,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v2
+        with:
+          api-level: 35
+          ndk: latest
+          cache: true
 
       - name: Build debug APK
         run: ./gradlew assembleDebug
