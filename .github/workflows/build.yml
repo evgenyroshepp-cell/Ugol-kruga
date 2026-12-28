@@ -7,10 +7,20 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest   # <-- вот это главное изменение
+    runs-on: macos-latest   # или ubuntu-latest, если хочешь вернуться
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -18,7 +28,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # Шаг установки SDK убираем совсем — он уже есть в системе
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
